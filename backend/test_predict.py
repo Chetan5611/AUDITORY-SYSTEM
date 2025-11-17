@@ -8,7 +8,7 @@ from collections import deque
 # --- Configuration ---
 # --- Model & Audio Configuration ---
 # CRITICAL: This list MUST EXACTLY match the one from your training script.
-CATEGORIES = ["ambulance", "background", "firetruck", "police"]
+CATEGORIES = ["ambulance", "background", "firetruck", "police", "car"]
 LABEL_MAP = {label: i for i, label in enumerate(CATEGORIES)}
 REVERSE_LABEL_MAP = {i: label for label, i in LABEL_MAP.items()}
 
@@ -41,10 +41,12 @@ def extract_features(audio_data, sample_rate):
         spec_contrast = np.mean(librosa.feature.spectral_contrast(y=audio_data, sr=SAMPLERATE).T, axis=0)
         
         # 4. Mel Spectrogram
+        # --- FIX: Corrected 'auto_data' to 'audio_data' ---
         mel_spectrogram = np.mean(librosa.feature.melspectrogram(y=audio_data, sr=SAMPLERATE).T, axis=0)
 
         return np.hstack([mfccs, chroma, spec_contrast, mel_spectrogram])
-    except Exception:
+    except Exception as e:
+        print(f"Error in extract_features: {e}")
         return None
 
 # --- Main Program Logic ---
@@ -105,4 +107,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

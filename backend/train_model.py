@@ -16,7 +16,7 @@ AUGMENT_DATA = True
 
 # --- Multi-Class Sound Categories ---
 # !!! CRITICAL: This list MUST exactly match the folder names in your 'final_dataset' directory !!!
-CATEGORIES = ["ambulance", "background", "firetruck", "police"]
+CATEGORIES = ["ambulance", "background", "firetruck", "police", "car_horn"] # ADDED "car"
 LABEL_MAP = {label: i for i, label in enumerate(CATEGORIES)}
 REVERSE_LABEL_MAP = {i: label for label, i in LABEL_MAP.items()}
 
@@ -153,4 +153,3 @@ def train_model():
 # --- Main Program Logic ---
 if __name__ == "__main__":
     train_model()
-

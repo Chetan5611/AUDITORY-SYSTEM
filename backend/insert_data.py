@@ -6,7 +6,7 @@ import soundfile as sf
 # --- Configuration ---
 # --- Sound Categories ---
 # This list MUST exactly match the folders in your 'final_dataset' where you want to add data.
-CATEGORIES = ["ambulance", "background", "firetruck", "police"] 
+CATEGORIES = ["ambulance", "background", "firetruck", "police", "car_horn"] 
 
 # Audio settings
 SAMPLERATE = 44100
@@ -15,6 +15,7 @@ CLIP_DURATION_SECONDS = 2 # Duration of each recording
 
 # Data path
 DATA_DIR = "final_dataset"
+
 
 # --- Data Recording Function ---
 def record_clips(save_dir, label):
@@ -76,24 +77,3 @@ if __name__ == "__main__":
                     print("Invalid choice. Please try again.")
             else:
                 print("Invalid input. Please enter a number.")
-# ```
-
-# ### **Step 2: How to Use the Script**
-
-# This script is designed to be very simple to use.
-
-# 1.  **Connect Your Mic:** Make sure your USB microphone is plugged into your laptop and set as the default input device.
-# 2.  **Run the Script:** Open your terminal in your `backend` folder and run the command:
-#     ```bash
-#     python insert_data.py
-#     ```
-# 3.  **Choose a Category:** The script will show you a menu. To record an ambulance sound, type `1` and press Enter.
-#     ```
-#     --- Manual Data Insertion Menu ---
-#     1: Record for 'ambulance'
-#     2: Record for 'background'
-#     3: Record for 'firetruck'
-#     4: Record for 'police'
-#     0: Exit
-#     Choose a category to record for (or 0 to exit): 1
-    
