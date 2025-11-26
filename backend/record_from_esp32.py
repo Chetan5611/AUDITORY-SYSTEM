@@ -14,9 +14,11 @@ BAUD_RATE = 115200
 SAMPLERATE = 16000
 BUFFER_SIZE_SAMPLES = 1024
 BUFFER_SIZE_BYTES = BUFFER_SIZE_SAMPLES * 2 # 2 bytes per 16-bit sample
-CLIP_DURATION_SECONDS = 2 # Duration of each recording
-# Calculate how many chunks to read for a 2-second clip
-CLIPS_TO_READ = (SAMPLERATE * CLIP_DURATION_SECONDS) // BUFFER_SIZE_SAMPLES
+
+# --- DURATION SETTING (UPDATED) ---
+CLIP_DURATION_SECONDS = 3.0 # <--- CHANGED TO 3 SECONDS
+# Calculate how many chunks to read for a 3-second clip
+CLIPS_TO_READ = int((SAMPLERATE * CLIP_DURATION_SECONDS) // BUFFER_SIZE_SAMPLES)
 
 # --- Sound Categories ---
 # This list MUST exactly match the folders in your 'final_dataset'
@@ -26,7 +28,7 @@ CATEGORIES = ["ambulance", "background", "firetruck", "police", "car_horn"]
 DATA_DIR = "final_dataset"
 
 def record_clips(esp32, save_dir, label):
-    """Records 2-second audio clips from the ESP32 stream and saves them."""
+    """Records 3-second audio clips from the ESP32 stream and saves them."""
     os.makedirs(save_dir, exist_ok=True)
     
     existing_files = [f for f in os.listdir(save_dir) if f.endswith('.wav')]
@@ -47,7 +49,8 @@ def record_clips(esp32, save_dir, label):
             audio_data_left = []
             audio_data_right = []
             
-            print("Recording...")
+            print(f"Recording ({CLIP_DURATION_SECONDS}s)...")
+            
             for _ in range(CLIPS_TO_READ):
                 # Read left channel data
                 raw_audio_left = esp32.read(BUFFER_SIZE_BYTES)
@@ -62,9 +65,9 @@ def record_clips(esp32, save_dir, label):
             
             # Combine all the chunks into a single audio clip
             # We'll just save the LEFT channel for simplicity in our model
-            full_audio_clip = np.concatenate(audio_data_left).astype(np.float32) / 32767.0
-            
-            if len(full_audio_clip) > 0:
+            if len(audio_data_left) > 0:
+                full_audio_clip = np.concatenate(audio_data_left).astype(np.float32) / 32767.0
+                
                 num_clips += 1
                 filename = f"i2s_recorded_{label}_{num_clips}.wav"
                 filepath = os.path.join(save_dir, filename)
